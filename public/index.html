@@ -62,5 +62,108 @@
 				<span>Scramjet &copy; MW 2025</span>
 			</div>
 		</footer>
+		 <style>
+#appearance-settings {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  background: #171717;
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+}
+#appearance-settings input {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 6px;
+}
+#appearance-settings button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+</style>
+
+<details id="appearance-settings">
+  <summary>Appearance Settings</summary>
+
+  <label>Browser name</label>
+  <input id="custom-title"
+         placeholder="Orbit Browser">
+
+  <label>Custom icon</label>
+  <input id="custom-icon"
+         type="file"
+         accept="image/*">
+
+  <button id="save-appearance">Save</button>
+  <button id="reset-appearance">Reset</button>
+</details>
+
+<script>
+(() => {
+  const title = document.getElementById("custom-title");
+  const icon = document.getElementById("custom-icon");
+  const originalTitle = document.title;
+
+  function applyIcon(url) {
+    let favicon = document.querySelector(
+      'link[rel="icon"]'
+    );
+
+    if (!favicon) {
+      favicon = document.createElement("link");
+      favicon.rel = "icon";
+      document.head.appendChild(favicon);
+    }
+
+    favicon.href = url;
+  }
+
+  const savedTitle = localStorage.getItem("browserTitle");
+  const savedIcon = localStorage.getItem("browserIcon");
+
+  if (savedTitle) {
+    document.title = savedTitle;
+    title.value = savedTitle;
+  }
+
+  if (savedIcon) applyIcon(savedIcon);
+
+  document.getElementById("save-appearance")
+    .addEventListener("click", () => {
+      const name = title.value.trim() || originalTitle;
+
+      document.title = name;
+      localStorage.setItem("browserTitle", name);
+
+      if (icon.files[0]) {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          try {
+            localStorage.setItem(
+              "browserIcon", reader.result
+            );
+            applyIcon(reader.result);
+          } catch {
+            alert("Please select a smaller icon.");
+          }
+        };
+
+        reader.readAsDataURL(icon.files[0]);
+      }
+    });
+
+  document.getElementById("reset-appearance")
+    .addEventListener("click", () => {
+      localStorage.removeItem("browserTitle");
+      localStorage.removeItem("browserIcon");
+      location.reload();
+    });
+})();
+</script>
 	</body>
 </html>
