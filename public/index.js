@@ -96,6 +96,11 @@ function createTab(url = "") {
   const frame = scramjet.createFrame();
 
   frame.frame.className = "orbit-frame";
+  frame.frame.setAttribute(
+  "sandbox",
+  "allow-scripts allow-same-origin allow-forms " +
+  "allow-downloads allow-presentation"
+);
 
   const tab = {
     frame,
@@ -104,6 +109,24 @@ function createTab(url = "") {
   };
 
   tabs.set(id, tab);
+  
+frame.addEventListener("urlchange", (event) => {
+  try {
+    const url = new URL(event.url);
+
+    tab.url = url.href;
+    tab.title = url.hostname;
+
+    if (activeTab === id) {
+      address.value = url.href;
+    }
+
+    renderTabs();
+  } catch (error) {
+    console.warn("URL update failed:", error);
+  }
+});
+
   pages.appendChild(frame.frame);
 
   switchTab(id);
