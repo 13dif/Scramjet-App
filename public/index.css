@@ -539,3 +539,25 @@ body.orbit-no-animation *::after {
   }
 }
 
+/* Orbit website display fix */
+
+#orbit-pages {
+  position: relative !important;
+  flex: 1 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: calc(100dvh - 110px) !important;
+  overflow: hidden !important;
+}
+
+.orbit-frame {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+#orbit-home[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+}
+
