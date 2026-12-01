@@ -275,3 +275,9 @@ footer a:hover {
     padding: 6px;
   }
 }
+/* Pure black background */
+html,
+body {
+    background-color: #000000 !important;
+    background-image: none !important;
+}
